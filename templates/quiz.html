@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>:: Your Quiz is Ready! :: Retro Quiz Maker 2000 ::</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="page-wrap">
+
+  <div class="topbar">
+    <h1>&#9733; YOUR QUIZ IS READY! &#9733;</h1>
+    <div class="subtitle">generated from: {{ source_name }}</div>
+  </div>
+
+  <div class="marquee-bar">
+    <marquee behavior="alternate">
+      *** {{ total }} QUESTIONS GENERATED *** GOOD LUCK *** DON'T FORGET TO CHECK THE ANSWER KEY AT THE BOTTOM ***
+    </marquee>
+  </div>
+
+  <div class="content">
+
+    <div class="sidebar-note print-hide">
+      Mode used: <b>{{ "Claude AI" if mode == "ai" else "Built-in Heuristic Generator" }}</b> &middot;
+      <a class="visitor-link" href="{{ url_for('index') }}">&laquo; Make Another Quiz</a> &middot;
+      <a class="visitor-link" href="javascript:window.print()">&#128424; Print this Page</a>
+    </div>
+
+    <h2 class="section-title">&#128214; Part 1: The Quiz</h2>
+    <p>Name: _____________________________ &nbsp;&nbsp; Date: _______________ &nbsp;&nbsp; Score: ______ / {{ total }}</p>
+
+    {% for q in questions %}
+      <div class="q-item">
+        <span class="q-number">{{ q.number }}.</span>
+        {{ q.question }}
+        <span class="q-type-tag">{{ q.type }}</span>
+
+        {% if q.options %}
+          <table class="retro-table" style="margin-left:20px; width:90%;">
+            {% for key, val in q.options.items() %}
+              <tr><td style="width:30px;">{{ key }}</td><td>{{ val }}</td></tr>
+            {% endfor %}
+          </table>
+        {% elif q.type == "True or False" %}
+          <div style="margin-left:20px;">&#9744; TRUE &nbsp;&nbsp;&nbsp; &#9744; FALSE</div>
+        {% else %}
+          <div style="margin-left:20px;">Answer: _____________________________</div>
+        {% endif %}
+      </div>
+    {% endfor %}
+
+    <div class="star-divider print-hide">* * * * * * * * * * * * * * * * * * * *</div>
+
+    <hr class="retro-hr">
+
+    <h2 class="section-title">&#9989; Part 2: Answer Key / Reviewer</h2>
+    <table class="retro-table answer-key">
+      <tr><th>#</th><th>Type</th><th>Correct Answer</th></tr>
+      {% for q in questions %}
+        <tr>
+          <td>{{ q.number }}</td>
+          <td>{{ q.type }}</td>
+          <td><b>{{ q.answer }}</b></td>
+        </tr>
+      {% endfor %}
+    </table>
+
+  </div>
+
+  <div class="footer-bar print-hide">
+    Best viewed at 800x600 resolution &middot; Made with &#9829; and desperation <br>
+    <a class="visitor-link" href="{{ url_for('index') }}">Back to Home</a>
+  </div>
+
+</div>
+</body>
+</html>
