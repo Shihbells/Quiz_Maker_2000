@@ -1,7 +1,0 @@
-Flask>=3.0
-pypdf>=5.0
-python-docx>=1.1
-python-pptx>=1.0
-
-# Optional - only needed if you turn on "AI-Powered Mode" in the browser
-anthropic>=0.40
