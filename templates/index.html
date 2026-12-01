@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>:: Retro Quiz Maker 2000 :: Turn Your Files Into Quizzes! ::</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="page-wrap">
+
+  <div class="topbar">
+    <h1>&#9733; RETRO QUIZ MAKER &#9733;</h1>
+    <div class="subtitle">~*~ turning your boring documents into AWESOME quizzes since 2001 ~*~</div>
+  </div>
+
+  <div class="marquee-bar">
+    <marquee behavior="scroll" direction="left">
+      *** WELCOME TO QUIZ MAKER ONLINE *** Upload a PDF, PowerPoint, or Word doc and get a quiz PLUS an answer key *** Best viewed in 800x600 *** Now with Fill-in-the-Blank, Multiple Choice, True/False and Identification questions! ***
+    </marquee>
+  </div>
+
+  <div class="content">
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for m in messages %}
+          <div class="flash-msg">&#9888; {{ m }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <div class="sidebar-note">
+      <span class="badge-under-construction">UNDER CONSTRUCTION</span>
+      &nbsp;This site works best with <b>Netscape Navigator</b>... or literally any modern browser. &#128512;
+      <br>Visitors today: <span class="counter-box">000147</span>
+    </div>
+
+    <h2 class="section-title">Step 1: Upload Your File</h2>
+    <p>Choose a <b>.pdf</b>, <b>.pptx</b>, or <b>.docx</b> file and we'll whip up a quiz from it!</p>
+
+    <form action="{{ url_for('generate') }}" method="post" enctype="multipart/form-data">
+      <fieldset class="retro-fieldset">
+        <legend>&#128190; File Upload</legend>
+        <input type="file" name="source_file" accept=".pdf,.pptx,.docx" required>
+      </fieldset>
+
+      <fieldset class="retro-fieldset">
+        <legend>&#128221; Question Types (pick any you like!)</legend>
+        <table class="retro-table">
+          <tr>
+            <td><input type="checkbox" name="qtypes" value="mcq" id="mcq" checked>
+              <label for="mcq">Multiple Choice</label></td>
+            <td><input type="checkbox" name="qtypes" value="fill_blank" id="fb" checked>
+              <label for="fb">Fill in the Blank</label></td>
+          </tr>
+          <tr>
+            <td><input type="checkbox" name="qtypes" value="true_false" id="tf" checked>
+              <label for="tf">True or False</label></td>
+            <td><input type="checkbox" name="qtypes" value="identification" id="id" checked>
+              <label for="id">Identification</label></td>
+          </tr>
+        </table>
+      </fieldset>
+
+      <fieldset class="retro-fieldset">
+        <legend>&#128290; How Many Questions?</legend>
+        <p>Pick a number between <b>20</b> and <b>100</b>:</p>
+        <input type="range" name="num_questions" min="20" max="100" step="5" value="20"
+               oninput="document.getElementById('qnum_display').innerText = this.value">
+        <span class="counter-box" id="qnum_display">20</span> questions
+      </fieldset>
+
+      <fieldset class="retro-fieldset">
+        <legend>&#9889; Optional: AI-Powered Mode</legend>
+        <input type="checkbox" name="use_ai" value="1" id="use_ai">
+        <label for="use_ai">Use Claude AI for smarter questions (requires ANTHROPIC_API_KEY on the server; otherwise falls back to the built-in generator automatically)</label>
+      </fieldset>
+
+      <p style="text-align:center;">
+        <button type="submit" class="btn-retro">&#9733; GENERATE MY QUIZ! &#9733;</button>
+      </p>
+    </form>
+
+    <div class="star-divider">* * * * * * * * * * * * * * * * * * * *</div>
+
+    <h2 class="section-title">How It Works</h2>
+    <table class="retro-table">
+      <tr><th>Step</th><th>What Happens</th></tr>
+      <tr><td>1</td><td>We read the text out of your PDF / PPTX / DOCX file.</td></tr>
+      <tr><td>2</td><td>We pick out key sentences and important terms.</td></tr>
+      <tr><td>3</td><td>We build your chosen question types around them.</td></tr>
+      <tr><td>4</td><td>You get a printable Quiz page AND a separate Answer Key / Reviewer.</td></tr>
+    </table>
+
+  </div>
+
+  <div class="footer-bar">
+    Best viewed at 800x600 resolution &middot; Made with &#9829; and &lt;marquee&gt; tags <br>
+    <a class="visitor-link" href="#">Sign my Guestbook</a> &middot; <a class="visitor-link" href="#">Webring</a>
+  </div>
+
+</div>
+</body>
+</html>

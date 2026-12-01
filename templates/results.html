@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>:: Your Results! :: Retro Quiz Maker 2000 ::</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="page-wrap">
+
+  <div class="topbar">
+    <h1>&#9733; YOUR RESULTS ARE IN! &#9733;</h1>
+    <div class="subtitle">quiz from: {{ source_name }}</div>
+  </div>
+
+  <div class="marquee-bar">
+    <marquee behavior="scroll" direction="right">
+      *** YOU SCORED {{ correct_count }} OUT OF {{ total }} ({{ score_pct }}%) *** {{ "GREAT JOB!" if score_pct >= 75 else ("KEEP PRACTICING!" if score_pct < 50 else "NOT BAD!") }} ***
+    </marquee>
+  </div>
+
+  <div class="content">
+
+    <div class="sidebar-note print-hide">
+      Mode used: <b>{{ "Claude AI" if mode == "ai" else "Built-in Heuristic Generator" }}</b> &middot;
+      <a class="visitor-link" href="{{ url_for('index') }}">&laquo; Make Another Quiz</a> &middot;
+      <a class="visitor-link" href="javascript:window.print()">&#128424; Print (Quiz + Answer Key)</a>
+    </div>
+
+    <h2 class="section-title">&#127942; Your Score</h2>
+    <table class="retro-table">
+      <tr><th>Correct</th><th>Total</th><th>Percentage</th></tr>
+      <tr>
+        <td><b>{{ correct_count }}</b></td>
+        <td>{{ total }}</td>
+        <td><b>{{ score_pct }}%</b></td>
+      </tr>
+    </table>
+
+    <h2 class="section-title">&#128214; Checked Quiz</h2>
+    {% for r in results %}
+      <div class="q-item" style="{{ 'background:#e6ffe6;' if r.is_correct else 'background:#ffe6e6;' }}">
+        <span class="q-number">{{ r.number }}.</span>
+        {{ r.question }}
+        <span class="q-type-tag">{{ r.type }}</span>
+        &nbsp;
+        {% if r.is_correct %}
+          <b style="color:#008000;">&#9989; CORRECT</b>
+        {% else %}
+          <b style="color:#cc0000;">&#10060; INCORRECT</b>
+        {% endif %}
+
+        {% if r.options %}
+          <table class="retro-table" style="margin-left:20px; width:90%;">
+            {% for key, val in r.options.items() %}
+              <tr><td style="width:30px;">{{ key }}</td><td>{{ val }}</td></tr>
+            {% endfor %}
+          </table>
+        {% endif %}
+
+        <div style="margin-left:20px;">
+          Your answer: <b>{{ r.your_answer }}</b>
+          {% if not r.is_correct %}
+            &nbsp;&middot;&nbsp; Correct answer: <b style="color:#008000;">{{ r.correct_answer }}</b>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+
+    <div class="star-divider">* * * * * * * * * * * * * * * * * * * *</div>
+
+    <hr class="retro-hr">
+
+    <h2 class="section-title">&#9989; Answer Key / Reviewer</h2>
+    <table class="retro-table answer-key">
+      <tr><th>#</th><th>Type</th><th>Correct Answer</th></tr>
+      {% for r in results %}
+        <tr>
+          <td>{{ r.number }}</td>
+          <td>{{ r.type }}</td>
+          <td><b>{{ r.correct_answer }}</b></td>
+        </tr>
+      {% endfor %}
+    </table>
+
+  </div>
+
+  <div class="footer-bar print-hide">
+    Best viewed at 800x600 resolution &middot; Made with &#9829; and &lt;marquee&gt; tags <br>
+    <a class="visitor-link" href="{{ url_for('index') }}">Back to Home</a>
+  </div>
+
+</div>
+</body>
+</html>

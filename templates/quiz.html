@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>:: Take Your Quiz! :: Retro Quiz Maker 2000 ::</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="page-wrap">
+
+  <div class="topbar">
+    <h1>&#9733; TAKE YOUR QUIZ! &#9733;</h1>
+    <div class="subtitle">generated from: {{ source_name }}</div>
+  </div>
+
+  <div class="marquee-bar">
+    <marquee behavior="alternate">
+      *** {{ total }} QUESTIONS *** ANSWER EVERYTHING THEN CLICK "CHECK MY ANSWERS" AT THE BOTTOM *** GOOD LUCK ***
+    </marquee>
+  </div>
+
+  <div class="content">
+
+    <div class="sidebar-note print-hide">
+      Mode used: <b>{{ "Claude AI" if mode == "ai" else "Built-in Heuristic Generator" }}</b> &middot;
+      <a class="visitor-link" href="{{ url_for('index') }}">&laquo; Make Another Quiz</a> &middot;
+      <a class="visitor-link" href="javascript:window.print()">&#128424; Print Blank Quiz</a>
+      <br>&#9888; The answer key only appears <b>after</b> you click "Check My Answers" below.
+    </div>
+
+    <form action="{{ url_for('check') }}" method="post">
+      <input type="hidden" name="quiz_id" value="{{ quiz_id }}">
+
+      <p>Name: _____________________________ &nbsp;&nbsp; Date: _______________ &nbsp;&nbsp; Total Items: {{ total }}</p>
+
+      {% for q in questions %}
+        <div class="q-item">
+          <span class="q-number">{{ q.number }}.</span>
+          {{ q.question }}
+          <span class="q-type-tag">{{ q.type }}</span>
+
+          {% if q.options %}
+            <table class="retro-table" style="margin-left:20px; width:90%;">
+              {% for key, val in q.options.items() %}
+                <tr>
+                  <td style="width:30px;">
+                    <input type="radio" name="{{ q.number }}" id="q{{ q.number }}_{{ key }}" value="{{ key }}">
+                  </td>
+                  <td>
+                    <label for="q{{ q.number }}_{{ key }}">{{ key }}. {{ val }}</label>
+                  </td>
+                </tr>
+              {% endfor %}
+            </table>
+          {% elif q.type == "True or False" %}
+            <div style="margin-left:20px;">
+              <label><input type="radio" name="{{ q.number }}" value="TRUE"> TRUE</label>
+              &nbsp;&nbsp;&nbsp;
+              <label><input type="radio" name="{{ q.number }}" value="FALSE"> FALSE</label>
+            </div>
+          {% else %}
+            <div style="margin-left:20px;">
+              Answer:
+              <input type="text" name="{{ q.number }}" size="30" autocomplete="off">
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+
+      <div class="star-divider">* * * * * * * * * * * * * * * * * * * *</div>
+
+      <p style="text-align:center;" class="print-hide">
+        <button type="submit" class="btn-retro">&#9989; CHECK MY ANSWERS! &#9989;</button>
+      </p>
+    </form>
+
+  </div>
+
+  <div class="footer-bar">
+    Best viewed at 800x600 resolution &middot; Made with &#9829; and &lt;marquee&gt; tags <br>
+    <a class="visitor-link" href="{{ url_for('index') }}">Back to Home</a>
+  </div>
+
+</div>
+</body>
+</html>
